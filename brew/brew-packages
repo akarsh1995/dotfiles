@@ -137,6 +137,7 @@ zoxide
 zstd
 cask:amethyst
 cask:android-commandlinetools
+cask:antigravity-cli
 cask:anydesk
 cask:appcleaner
 cask:arduino-ide

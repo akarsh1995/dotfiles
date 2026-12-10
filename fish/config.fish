@@ -77,6 +77,46 @@ end
 # Bind Tab to the custom function (preserves normal completions for other commands)
 bind \t __fish_ai_tab_replace
 
+# --- AWS login session -------------------------------------------------------
+# Profile used for `aws login`; set AWS_AUTO_LOGIN 0 to disable the startup check.
+set -q AWS_LOGIN_PROFILE; or set -g AWS_LOGIN_PROFILE zapkeyz-dev-auth
+set -q AWS_AUTO_LOGIN; or set -g AWS_AUTO_LOGIN 1
+
+function aws_session_check --description "Verify the aws login session and open the browser to sign in if it expired"
+    set -l profile $AWS_LOGIN_PROFILE
+    set -l lock $TMPDIR/aws-login-$profile.lock
+    set -l log $TMPDIR/aws-login-$profile.log
+
+    # Another terminal is already signing in - don't open a second browser.
+    if test -f $lock
+        set -l holder (cat $lock 2>/dev/null)
+        if string match -qr '^\d+$' -- "$holder"; and kill -0 $holder 2>/dev/null
+            return 0
+        end
+        rm -f $lock
+    end
+
+    # Succeeds (and silently refreshes) while the session is still valid.
+    if command aws sts get-caller-identity --profile $profile >/dev/null 2>&1
+        return 0
+    end
+
+    echo $fish_pid > $lock
+    echo "aws: no valid session for '$profile' – opening browser to log in…"
+    command aws login --profile $profile >$log 2>&1
+    set -l rc $status
+    rm -f $lock
+    if test $rc -eq 0
+        echo "aws: logged in to '$profile'."
+    else
+        echo "aws: login to '$profile' failed (see $log)."
+    end
+end
+
+if status is-interactive; and test "$AWS_AUTO_LOGIN" != 0
+    aws_session_check &
+end
+
 function killports --description "Kill processes listening on a port range"
     if test (count $argv) -ne 2
         echo "Usage: killports <start_port> <end_port>"

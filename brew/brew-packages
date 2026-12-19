@@ -16,6 +16,7 @@ bat
 black
 bore-cli
 bottom
+bun
 ccache
 cmake
 cocoapods

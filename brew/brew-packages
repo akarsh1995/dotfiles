@@ -161,6 +161,7 @@ cask:puremac
 cask:qbittorrent
 cask:rio
 cask:telegram
+cask:tor-browser
 cask:vlc
 cask:vorssaint
 cask:wechat

@@ -158,10 +158,10 @@ cask:ngrok
 cask:nordvpn
 cask:postman
 cask:puremac
-cask:qbittorrent
 cask:rio
 cask:telegram
 cask:tor-browser
+cask:transmission
 cask:vlc
 cask:vorssaint
 cask:wechat

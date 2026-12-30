@@ -150,7 +150,6 @@ cask:discord
 cask:firefox
 cask:gcc-arm-embedded
 cask:google-chrome
-cask:inkscape
 cask:karabiner-elements
 cask:kicad
 cask:lunar
